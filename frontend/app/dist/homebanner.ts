@@ -1,0 +1,21 @@
+// en
+"banner.loading": "Loading banner",
+"banner.errorTitle": "Something went wrong",
+"banner.errorDesc": "We couldn't load the banner. Please try again.",
+"banner.retry": "Try again",
+"banner.cta": "Our Services",
+"banner.pause": "Pause video",
+"banner.play": "Play video",
+"banner.mute": "Mute video",
+"banner.unmute": "Unmute video",
+
+// ar
+"banner.loading": "جارٍ تحميل البانر",
+"banner.errorTitle": "حدث خطأ ما",
+"banner.errorDesc": "تعذّر تحميل البانر. يرجى المحاولة مرة أخرى.",
+"banner.retry": "حاول مرة أخرى",
+"banner.cta": "خدماتنا",
+"banner.pause": "إيقاف الفيديو مؤقتًا",
+"banner.play": "تشغيل الفيديو",
+"banner.mute": "كتم الصوت",
+"banner.unmute": "إلغاء كتم الصوت",

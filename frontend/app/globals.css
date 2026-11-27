@@ -1,0 +1,182 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap");
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Nunito Sans", sans-serif;
+}
+
+@keyframes whatsappRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 133, 43, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(0, 133, 43, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 133, 43, 0);
+  }
+}
+
+@keyframes whatsappRingLight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.whatsapp-ring {
+  animation: whatsappRing 1.8s ease-out infinite;
+}
+.whatsapp-ring-light {
+  animation: whatsappRingLight 1.8s ease-out infinite;
+}
+
+.whatsapp-ring:hover,
+.whatsapp-ring-light:hover,
+.group:hover .whatsapp-ring-light {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-ring,
+  .whatsapp-ring-light {
+    animation: none;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-left {
+  animation: marquee-left 100s linear infinite;
+}
+.marquee-right {
+  animation: marquee-right 100s linear infinite;
+}
+
+.marquee:hover .marquee-left,
+.marquee:hover .marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-left,
+  .marquee-right {
+    animation: none;
+  }
+}
+/* ===========================================
+   THEME BUTTON: ANIMATED (quote / CTA)
+=========================================== */
+
+.th-btn-anim {
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+
+  background-image: linear-gradient(
+    110deg,
+    #0174ad 0%,
+    #cf9a3e 45%,
+    #e6c888 60%,
+    #cf9a3e 75%,
+    #0174ad 100%
+  );
+  background-size: 250% 100%;
+  background-position: 0% 50%;
+
+  animation:
+    th-flow 5s ease-in-out infinite alternate,
+    th-glow 2.4s ease-in-out infinite;
+}
+
+/* shine sweep */
+.th-btn-anim::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: th-shine 3.5s ease-in-out infinite;
+}
+
+.th-btn-anim:hover:not(:disabled) {
+  animation-duration: 2s, 1.4s;
+  box-shadow: 0 12px 28px -8px rgba(207, 154, 62, 0.9);
+}
+
+.th-btn-anim:hover:not(:disabled)::after {
+  animation-duration: 1.2s;
+}
+
+@keyframes th-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes th-glow {
+  0%,
+  100% {
+    box-shadow: 0 6px 16px -8px rgba(207, 154, 62, 0.45);
+  }
+  50% {
+    box-shadow: 0 10px 28px -6px rgba(207, 154, 62, 0.85);
+  }
+}
+
+@keyframes th-shine {
+  0%,
+  55% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-btn-anim,
+  .th-btn-anim::after {
+    animation: none !important;
+  }
+}
