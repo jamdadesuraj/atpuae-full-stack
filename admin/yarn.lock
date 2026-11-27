@@ -695,7 +695,7 @@ apex-commons@^0.8.0:
   resolved "https://registry.npmjs.org/apex-commons/-/apex-commons-0.8.2.tgz"
   integrity sha512-XTaIc8S8YEJ6gjNMvnY2Eq5X8UM2IstpYaVSh7iERBUXIefJ8hjUR2nGhWr9guZuQpFvG9NFca9arhrDdYSgIQ==
 
-apexcharts@^8.3.1, apexcharts@>=5.10.1:
+apexcharts@>=5.10.1, apexcharts@8.3.1:
   version "8.3.1"
   resolved "https://registry.npmjs.org/apexcharts/-/apexcharts-8.3.1.tgz"
   integrity sha512-Z0LX1rPyXBe85082t9EqUWzikOdLy3Z184cvL+4uYS7J4kyLAzK50JBtAGKH5OU8Y6EOPqiH8BqjxjMIBF2+gw==
@@ -2812,7 +2812,7 @@ quill@~2.0.3:
     parchment "^3.0.0"
     quill-delta "^5.1.0"
 
-react-apexcharts@^2.1.1:
+react-apexcharts@2.1.1:
   version "2.1.1"
   resolved "https://registry.npmjs.org/react-apexcharts/-/react-apexcharts-2.1.1.tgz"
   integrity sha512-aV25n+1ZdAzRG0KhODVC48K8WbhMKBAr3yWSeaaBqM1ySn22kSSKblsNCUvlwegsT+cdMLuOrK9xGZb+IK+OkQ==
@@ -2885,7 +2885,7 @@ react-lifecycles-compat@^3.0.4:
   resolved "https://registry.npmjs.org/react-lifecycles-compat/-/react-lifecycles-compat-3.0.4.tgz"
   integrity sha512-fBASbA6LnOU9dOU2eW7aQ8xmYBSXUIWr+UmF9b1efZBazGNO+rcXT/icdKnYm2pTwcRylVUYwW7H1PHfLekVzA==
 
-react-quill-new@^3.8.3:
+react-quill-new@3.8.3:
   version "3.8.3"
   resolved "https://registry.npmjs.org/react-quill-new/-/react-quill-new-3.8.3.tgz"
   integrity sha512-c96PYqFTo0pI4R3e79B3rH9LUIce1kIQbmTBu/imJQZk8305ogyLyBqKKjG2UoInDlquXqePSzmBo2aVia3ttw==
