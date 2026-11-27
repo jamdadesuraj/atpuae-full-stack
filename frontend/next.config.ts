@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/p3guapbp/**",
       },
+      {
+        protocol: "http",
+        hostname: "31.97.207.6",
+        port: "8777",
+        pathname: "/**",
+      },
     ],
   },
   cacheComponents: true,
