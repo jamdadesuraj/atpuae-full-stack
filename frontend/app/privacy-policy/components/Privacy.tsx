@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import DOMPurify from "isomorphic-dompurify";
+import DOMPurify from "dompurify";
 import { FiFileText } from "react-icons/fi";
 import { useGetPrivacyQuery } from "@/store/privacyPolicyApi";
 import { useLanguage } from "@/providers/LanguageContext";
@@ -25,12 +25,12 @@ const escapeHtml = (s: string) =>
 const prepare = (raw: string): Section[] => {
   if (!raw) return [];
 
-  const clean = DOMPurify.sanitize(raw, { USE_PROFILES: { html: true } });
+  // DOMPurify and DOMParser need a browser. Data loads client-side, so this
+  // never runs on the server. Never fall back to unsanitized HTML.
+  if (typeof window === "undefined") return [];
 
-  // Server render fallback: show everything as a single section
-  if (typeof DOMParser === "undefined") {
-    return clean ? [{ id: "section-0", n: 0, title: "", html: clean }] : [];
-  }
+  const clean = DOMPurify.sanitize(raw, { USE_PROFILES: { html: true } });
+  if (!clean) return [];
 
   const doc = new DOMParser().parseFromString(clean, "text/html");
 
