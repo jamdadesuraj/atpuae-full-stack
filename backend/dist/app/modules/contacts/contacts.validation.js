@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.contactSchema = void 0;
 const zod_1 = require("zod");
+const contacts_interface_1 = require("./contacts.interface");
 exports.contactSchema = zod_1.z.object({
     fullName: zod_1.z
         .string()
@@ -19,18 +20,8 @@ exports.contactSchema = zod_1.z.object({
         .string()
         .trim()
         .regex(/^[+()\d\s-]{6,25}$/, "Enter a valid phone number"),
-    companyName: zod_1.z
-        .string()
-        .trim()
-        .max(150)
-        .optional()
-        .transform((v) => (v ? v : undefined)), // "" -> not stored
-    productOfInterest: zod_1.z
-        .string()
-        .trim()
-        .min(2, "Product name is required")
-        .max(150),
-    requiredQty: zod_1.z.string().trim().min(1, "Quantity is required").max(50),
+    // "" (nothing selected) is treated as not provided
+    city: zod_1.z.preprocess((v) => (v === "" ? undefined : v), zod_1.z.enum(contacts_interface_1.CITIES, { message: "Select a valid city" }).optional()),
     message: zod_1.z
         .string()
         .trim()

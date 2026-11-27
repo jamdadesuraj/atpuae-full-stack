@@ -27,10 +27,10 @@ const PLAIN_FIELDS = [
     "addressIframe",
     "facebook",
     "instagram",
-    "linkedin",
-    "twitter",
-    "youtube",
-    "whatsApp",
+    "tiktok",
+    "thread",
+    "dubizzle",
+    "bayut",
 ];
 const IMAGE_FIELDS = ["logo", "favicon"];
 const getFile = (req, name) => {

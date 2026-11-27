@@ -1,55 +1,19 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SEOPagesSchema = void 0;
+exports.SeoSchema = void 0;
 const zod_1 = require("zod");
-exports.SEOPagesSchema = zod_1.z.object({
-    aboutTitle: zod_1.z.string().optional(),
-    aboutSubTitle: zod_1.z.string().optional(),
-    aboutBgImage: zod_1.z.string().optional(),
-    servicesTitle: zod_1.z.string().optional(),
-    servicesSubTitle: zod_1.z.string().optional(),
-    servicesBgImage: zod_1.z.string().optional(),
-    servicesDetailsTitle: zod_1.z.string().optional(),
-    servicesDetailsSubTitle: zod_1.z.string().optional(),
-    servicesDetailsBgImage: zod_1.z.string().optional(),
-    productTitle: zod_1.z.string().optional(),
-    productSubTitle: zod_1.z.string().optional(),
-    productBgImage: zod_1.z.string().optional(),
-    productDetailsTitle: zod_1.z.string().optional(),
-    productDetailsSubTitle: zod_1.z.string().optional(),
-    productDetailsBgImage: zod_1.z.string().optional(),
-    newsTitle: zod_1.z.string().optional(),
-    newsSubTitle: zod_1.z.string().optional(),
-    newsBgImage: zod_1.z.string().optional(),
-    newsDetailsTitle: zod_1.z.string().optional(),
-    newsDetailsSubTitle: zod_1.z.string().optional(),
-    newsDetailsBgImage: zod_1.z.string().optional(),
-    careerTitle: zod_1.z.string().optional(),
-    careerSubTitle: zod_1.z.string().optional(),
-    careerBgImage: zod_1.z.string().optional(),
-    contactTitle: zod_1.z.string().optional(),
-    contactSubTitle: zod_1.z.string().optional(),
-    contactBgImage: zod_1.z.string().optional(),
-    awardTitle: zod_1.z.string().optional(),
-    awardSubTitle: zod_1.z.string().optional(),
-    awardBgImage: zod_1.z.string().optional(),
-    ourPartnerTitle: zod_1.z.string().optional(),
-    ourPartnerSubTitle: zod_1.z.string().optional(),
-    ourPartnerBgImage: zod_1.z.string().optional(),
-    mediaCoverageTitle: zod_1.z.string().optional(),
-    mediaCoverageSubTitle: zod_1.z.string().optional(),
-    mediaCoverageBgImage: zod_1.z.string().optional(),
-    galleryTitle: zod_1.z.string().optional(),
-    gallerySubTitle: zod_1.z.string().optional(),
-    galleryBgImage: zod_1.z.string().optional(),
-    faqTitle: zod_1.z.string().optional(),
-    faqSubTitle: zod_1.z.string().optional(),
-    faqBgImage: zod_1.z.string().optional(),
-    privacyTitle: zod_1.z.string().optional(),
-    privacySubTitle: zod_1.z.string().optional(),
-    privacyBgImage: zod_1.z.string().optional(),
-    termsTitle: zod_1.z.string().optional(),
-    termsSubTitle: zod_1.z.string().optional(),
-    termsBgImage: zod_1.z.string().optional(),
-    isDeleted: zod_1.z.boolean().optional().default(false),
+const localized = (label, min = 2) => zod_1.z.object({
+    en: zod_1.z
+        .string()
+        .trim()
+        .min(min, `${label} (English) must be at least ${min} characters`),
+    ar: zod_1.z
+        .string()
+        .trim()
+        .min(min, `${label} (Arabic) must be at least ${min} characters`),
+});
+// media comes from req.file, so it is not validated here
+exports.SeoSchema = zod_1.z.object({
+    title: localized("Title"),
+    subTitle: localized("Sub title"),
 });

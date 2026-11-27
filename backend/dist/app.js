@@ -23,9 +23,10 @@ app.use(express_1.default.json());
 // CORS configuration for production
 app.use((0, cors_1.default)({
     origin: [
-        "https://parwanroastery.com",
-        "https://www.parwanroastery.com",
-        "https://admin.parwanroastery.com",
+        "http://31.97.207.6:5007",
+        "http://31.97.207.6:5008",
+        "http://localhost:5007",
+        "http://localhost:5008",
     ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
     allowedHeaders: [

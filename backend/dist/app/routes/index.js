@@ -4,18 +4,24 @@ const express_1 = require("express");
 const general_settings_routes_1 = require("../modules/general-settings/general-settings.routes");
 const homeBanner_route_1 = require("../modules/homeBanner/homeBanner.route");
 const about_route_1 = require("../modules/aboutUs/about.route");
-const counter_route_1 = require("../modules/counter/counter.route");
 const faq_route_1 = require("../modules/faq/faq.route");
 const privacypolicy_route_1 = require("../modules/privacypolicy/privacypolicy.route");
 const terms_route_1 = require("../modules/terms/terms.route");
 const contacts_route_1 = require("../modules/contacts/contacts.route");
-const product_router_1 = require("../modules/products/product.router");
-const seoPages_route_1 = require("../modules/seo-pages/seoPages.route");
-const categories_route_1 = require("../modules/categories/categories.route");
+const projects_router_1 = require("../modules/projects/projects.router");
 const whyUs_route_1 = require("../modules/whyUs/whyUs.route");
 const howToOrders_route_1 = require("../modules/howToOrder/howToOrders.route");
-const enquiryForm_route_1 = require("../modules/enquiryForm/enquiryForm.route");
 const adminRoute_1 = require("../modules/admin/adminRoute");
+const developers_route_1 = require("../modules/developers/developers.route");
+const services_router_1 = require("../modules/services/services.router");
+const slidingText_route_1 = require("../modules/slidingText/slidingText.route");
+const ceoIntro_route_1 = require("../modules/ceo-intro/ceoIntro.route");
+const ourProcess_route_1 = require("../modules/our-process/ourProcess.route");
+const whyAtp_route_1 = require("../modules/whyAtp/whyAtp.route");
+const ourTeam_route_1 = require("../modules/ourTeam/ourTeam.route");
+const leadershipTeam_route_1 = require("../modules/leadershipteam/leadershipTeam.route");
+const testimonials_route_1 = require("../modules/testimonials/testimonials.route");
+const seoPages_route_1 = require("../modules/seo-pages/seoPages.route");
 const router = (0, express_1.Router)();
 const moduleRoutes = [
     {
@@ -31,16 +37,44 @@ const moduleRoutes = [
         route: homeBanner_route_1.homeBannerRouter,
     },
     {
-        path: "/counter",
-        route: counter_route_1.counterRouter,
+        path: "/developers",
+        route: developers_route_1.developerRouter,
     },
     {
-        path: "/categories",
-        route: categories_route_1.categoriesRouter,
+        path: "/projects",
+        route: projects_router_1.projectsRouter,
     },
     {
-        path: "/products",
-        route: product_router_1.productsRouter,
+        path: "/services",
+        route: services_router_1.servicesRouter,
+    },
+    {
+        path: "/sliding-text",
+        route: slidingText_route_1.slidingTextRouter,
+    },
+    {
+        path: "/ceo-intro",
+        route: ceoIntro_route_1.ceoIntroRouter,
+    },
+    {
+        path: "/our-process",
+        route: ourProcess_route_1.ourProcessRouter,
+    },
+    {
+        path: "/why-atp",
+        route: whyAtp_route_1.whyAtpRouter,
+    },
+    {
+        path: "/our-team",
+        route: ourTeam_route_1.ourTeamRouter,
+    },
+    {
+        path: "/leadership-team",
+        route: leadershipTeam_route_1.leadershipTeamRouter,
+    },
+    {
+        path: "/testimonials",
+        route: testimonials_route_1.testimonialsRouter,
     },
     {
         path: "/why-choose-us",
@@ -53,10 +87,6 @@ const moduleRoutes = [
     {
         path: "/enquiries-contacts",
         route: contacts_route_1.contactRouter,
-    },
-    {
-        path: "/enquiries",
-        route: enquiryForm_route_1.enquiryRouter,
     },
     {
         path: "/faq",
@@ -75,8 +105,8 @@ const moduleRoutes = [
         route: howToOrders_route_1.howToOrderRouter,
     },
     {
-        path: "/seo-pages",
-        route: seoPages_route_1.seoPagesRouter,
+        path: "/seo",
+        route: seoPages_route_1.seoRouter,
     },
     {
         path: "/settings",

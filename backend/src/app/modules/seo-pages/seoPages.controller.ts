@@ -7,10 +7,15 @@ import { SeoSchema } from "./seoPages.validation";
 
 type Lang = "en" | "ar";
 
-const isSeoPage = (p: string): p is SeoPage =>
-  (SEO_PAGES as readonly string[]).includes(p);
+// accepts unknown so it works with express params typed as string | string[]
+const isSeoPage = (p: unknown): p is SeoPage =>
+  typeof p === "string" && (SEO_PAGES as readonly string[]).includes(p);
 
-// ?lang=en|ar -> plain strings instead of { en, ar }
+// ?lang=en|ar -> single string, ignores arrays like ?lang=en&lang=ar
+const getLang = (value: unknown): string | undefined =>
+  typeof value === "string" ? value : undefined;
+
+// plain strings instead of { en, ar }
 const pick = (value: any, lang: Lang) => value?.[lang] ?? value?.en ?? "";
 
 const localizeDoc = (doc: any, lang?: string) => {
@@ -29,7 +34,7 @@ export const getSeo = async (
   next: NextFunction,
 ) => {
   try {
-    const lang = req.query.lang as string | undefined;
+    const lang = getLang(req.query.lang);
     const data = await Seo.find();
 
     res.status(200).json({
@@ -55,7 +60,7 @@ export const getSeoByPage = async (
       return next(new appError("Invalid page", 400));
     }
 
-    const lang = req.query.lang as string | undefined;
+    const lang = getLang(req.query.lang);
     const doc = await Seo.findOne({ page });
     if (!doc) {
       return next(new appError("SEO not found for this page", 404));

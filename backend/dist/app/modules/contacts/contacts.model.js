@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Contact = void 0;
 const mongoose_1 = __importStar(require("mongoose"));
+const contacts_interface_1 = require("./contacts.interface");
 const contactSchema = new mongoose_1.Schema({
     fullName: { type: String, required: true, trim: true, maxlength: 100 },
     emailAddress: {
@@ -45,14 +46,7 @@ const contactSchema = new mongoose_1.Schema({
         maxlength: 150,
     },
     phone: { type: String, required: true, trim: true, maxlength: 25 },
-    companyName: { type: String, trim: true, maxlength: 150 },
-    productOfInterest: {
-        type: String,
-        required: true,
-        trim: true,
-        maxlength: 150,
-    },
-    requiredQty: { type: String, required: true, trim: true, maxlength: 50 },
+    city: { type: String, enum: contacts_interface_1.CITIES },
     message: { type: String, required: true, trim: true, maxlength: 2000 },
     isDeleted: { type: Boolean, default: false },
 }, {

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import DOMPurify from "isomorphic-dompurify";
+import DOMPurify from "dompurify";
 import { HiOutlineCheck } from "react-icons/hi2";
 import { useGetProjectByIdQuery } from "@/store/projectsApi";
 import { useLanguage } from "@/providers/LanguageContext";
@@ -57,9 +57,14 @@ const escapeHtml = (s: string) =>
 /* Description may be plain text (new lines) or editor HTML: always sanitized */
 const toSafeHtml = (raw: string): string => {
   if (!raw.trim()) return "";
+
   if (/<[a-z][\s\S]*>/i.test(raw)) {
+    // DOMPurify needs a browser. The project data only exists client-side, so
+    // this never runs on the server. Never fall back to unsanitized HTML.
+    if (typeof window === "undefined") return "";
     return DOMPurify.sanitize(raw, { USE_PROFILES: { html: true } });
   }
+
   return raw
     .split(/\n{1,}/)
     .map((p) => p.trim())
