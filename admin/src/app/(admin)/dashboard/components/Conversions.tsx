@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import { Card, CardBody, CardHeader, CardTitle, Col } from 'react-bootstrap'
 import Link from 'next/link'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
-import { useGetProductEnquiriesQuery } from '@/store/productEnquiriesApi'
+import { useGetContactQuery } from '@/store/contactApi'
 
 // Load Apex only in the browser so the chart always renders
 const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false })
@@ -40,7 +40,7 @@ const statusClass = (status?: string) =>
   status === 'closed' ? 'bg-success-subtle text-success' : status === 'contacted' ? 'bg-info-subtle text-info' : 'bg-warning-subtle text-warning'
 
 const Conversions = () => {
-  const { data: productEnquiries, isLoading: loadingEnquiries } = useGetProductEnquiriesQuery()
+  const { data: productEnquiries, isLoading: loadingEnquiries } = useGetContactQuery()
   const [selectedYear, setSelectedYear] = useState<number | null>(null)
 
   const enquiries = useMemo(() => toList(productEnquiries), [productEnquiries])

@@ -7,21 +7,23 @@ import { useDeleteContactMutation, useGetContactQuery } from '@/store/contactApi
 import Swal from 'sweetalert2'
 import { toast } from 'react-toastify'
 
+const COLUMN_COUNT = 7
+
 const ContactEnquiries = () => {
-  // pagniation
+  // pagination
   const [currentPage, setCurrentPage] = useState(1)
   const itemPerPage = 10
 
   const { data: contactData = [], isLoading, isError } = useGetContactQuery()
   const [deleteEnquiries] = useDeleteContactMutation()
 
-  // pagniation
+  // pagination
+  const totalPages = Math.max(1, Math.ceil(contactData.length / itemPerPage))
+  const safePage = Math.min(currentPage, totalPages) // stays valid after deleting the last item on a page
 
-  const startIndex = (currentPage - 1) * itemPerPage
+  const startIndex = (safePage - 1) * itemPerPage
   const endIndex = startIndex + itemPerPage
   const currentItems = contactData.slice(startIndex, endIndex)
-
-  const totalPages = Math.ceil(contactData.length / itemPerPage)
 
   // SINGLE DELETE
   const handleDelete = async (id: string) => {
@@ -67,21 +69,19 @@ const ContactEnquiries = () => {
                     <th>Full Name</th>
                     <th>Email Address</th>
                     <th>Phone</th>
-                    <th>Subject</th>
                     <th>Message</th>
                     <th>Action</th>
                   </tr>
                 </thead>
 
                 <tbody>
-                  {currentItems?.length ? (
+                  {currentItems.length ? (
                     currentItems.map((item, idx) => (
-                      <tr key={idx}>
-                        <td>{idx + 1}</td>
+                      <tr key={item._id ?? idx}>
+                        <td>{startIndex + idx + 1}</td>
                         <td>{item.fullName}</td>
                         <td>{item.emailAddress}</td>
                         <td>{item.phone}</td>
-                        <td>{item.companyName}</td>
                         <td>{item.message}</td>
 
                         <td>
@@ -95,7 +95,7 @@ const ContactEnquiries = () => {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={6} className="text-center">
+                      <td colSpan={COLUMN_COUNT} className="text-center">
                         No data found
                       </td>
                     </tr>
@@ -106,19 +106,20 @@ const ContactEnquiries = () => {
           </CardBody>
 
           <CardFooter className="border-top">
-            <nav aria-label="Page navigation example">
+            <nav aria-label="Page navigation">
               <ul className="pagination justify-content-end mb-0">
-                <li className="page-item">
-                  <button className="page-link" onClick={() => setCurrentPage((prev) => prev - 1)}>
+                <li className={`page-item ${safePage === 1 ? 'disabled' : ''}`}>
+                  <button type="button" className="page-link" disabled={safePage === 1} onClick={() => setCurrentPage(safePage - 1)}>
                     Previous
                   </button>
                 </li>
+
                 {/* PAGE */}
                 {Array.from({ length: totalPages }, (_, index) => {
                   const pageNumber = index + 1
 
                   return (
-                    <li key={pageNumber} className={`page-item ${currentPage === pageNumber ? 'active' : ''}`}>
+                    <li key={pageNumber} className={`page-item ${safePage === pageNumber ? 'active' : ''}`}>
                       <button type="button" className="page-link" onClick={() => setCurrentPage(pageNumber)}>
                         {pageNumber}
                       </button>
@@ -126,8 +127,8 @@ const ContactEnquiries = () => {
                   )
                 })}
 
-                <li className="page-item">
-                  <button className="page-link" onClick={() => setCurrentPage((prev) => prev + 1)}>
+                <li className={`page-item ${safePage === totalPages ? 'disabled' : ''}`}>
+                  <button type="button" className="page-link" disabled={safePage === totalPages} onClick={() => setCurrentPage(safePage + 1)}>
                     Next
                   </button>
                 </li>

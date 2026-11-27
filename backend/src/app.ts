@@ -25,8 +25,8 @@ app.use(
     origin: [
       "http://31.97.207.6:5007",
       "http://31.97.207.6:5008",
-      "http://localhost:3000",
-      "http://localhost:3001",
+      "http://localhost:5007",
+      "http://localhost:5008",
     ],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
     allowedHeaders: [

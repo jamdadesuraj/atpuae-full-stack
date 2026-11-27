@@ -3,14 +3,12 @@
 import Image from "next/image";
 import { FiCornerRightUp } from "react-icons/fi";
 import ThemeBtn from "./ThemeBtn";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 const ContactBanner = () => {
-  const router = useRouter();
   return (
     <section className="w-full overflow-x-clip bg-white px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative mx-auto grid max-w-8xl grid-cols-2 items-center gap-x-4 gap-y-10 overflow-hidden rounded-3xl  px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[240px_minmax(0,1fr)_240px] lg:gap-x-8 lg:px-12 lg:py-12">
+      <div className="relative mx-auto grid max-w-8xl grid-cols-2 items-center gap-x-4 gap-y-10 overflow-hidden rounded-3xl bg-slate-900 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[240px_minmax(0,1fr)_240px] lg:gap-x-8 lg:px-12 lg:py-12">
         {/* Background image */}
         <Image
           src="/img/banner/shape.png"
@@ -40,7 +38,7 @@ const ContactBanner = () => {
               className="absolute inset-0 translate-y-1.5 rounded-lg bg-orange-400"
             />
             <Link
-              href="tel:+97145584937"
+              href="tel:+971521786209"
               className="relative block whitespace-nowrap rounded-lg bg-white px-3 py-2 text-[11px] font-semibold text-slate-800 shadow-lg transition-transform hover:-translate-y-0.5 sm:text-sm"
             >
               <span className="text-orange-700">Call:</span> +971 52 178 6209
@@ -82,9 +80,7 @@ const ContactBanner = () => {
                 confidential.
               </p>
 
-              <ThemeBtn onClick={() => router.push("/contact")}>
-                Book a Consultation{" "}
-              </ThemeBtn>
+              <ThemeBtn text="Book a Consultation" url="/contact" />
             </div>
           </div>
         </div>
