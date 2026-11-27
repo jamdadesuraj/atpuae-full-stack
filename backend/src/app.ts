@@ -23,10 +23,8 @@ app.use(express.json());
 app.use(
   cors({
     origin: [
-      "https://parwanroastery.com",
-      "https://www.parwanroastery.com",
-      "https://admin.parwanroastery.com",
-      "http://31.97.207.6:3000",
+      "http://31.97.207.6:5007",
+      "http://31.97.207.6:5008",
       "http://localhost:3000",
       "http://localhost:3001",
     ],
