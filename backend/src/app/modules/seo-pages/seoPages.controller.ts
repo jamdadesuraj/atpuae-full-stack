@@ -55,7 +55,7 @@ export const getSeoByPage = async (
   next: NextFunction,
 ) => {
   try {
-    const { page } = req.params;
+    const page = String(req.params.page);
     if (!isSeoPage(page)) {
       return next(new appError("Invalid page", 400));
     }
@@ -84,7 +84,7 @@ export const saveSeo = async (
   next: NextFunction,
 ) => {
   try {
-    const { page } = req.params;
+    const page = String(req.params.page);
     if (!isSeoPage(page)) {
       return next(new appError("Invalid page", 400));
     }
